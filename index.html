@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROG Strix Series | Ultimate Gaming Experience</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="bg-watermark">ROG STRIX</div>
+
+    <header>
+        <div class="logo rog-font">
+            <i class="fas fa-gamepad"></i> ROG STRIX
+        </div>
+        <nav class="nav-menu">
+            <a href="#hero" class="nav-link">Главная</a>
+            <a href="#features" class="nav-link">Особенности</a>
+            <a href="#catalog" class="nav-link">Ноутбуки</a>
+            <a href="#contacts" class="nav-link">Контакты</a>
+        </nav>
+        <button class="btn-rog btn-outline" onclick="scrollToCatalog()">
+            Магазин
+        </button>
+    </header>
+
+    <section class="hero" id="hero">
+        <h1 class="rog-font">RISE UP <br><span>BEYOND LIMITS</span></h1>
+        <p>Абсолютная мощность. Инновационное охлаждение. Дизайн будущего.</p>
+        <div style="display: flex; gap: 20px;">
+            <button class="btn-rog btn-primary" onclick="scrollToCatalog()">Выбрать модель</button>
+            <button class="btn-rog btn-outline">Смотреть трейлер</button>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <h2 class="section-title rog-font">Технологии Победы</h2>
+        <div class="feature-grid">
+            <div class="feature-card scroll-element">
+                <i class="fas fa-snowflake feature-icon"></i>
+                <h3 class="rog-font">ROG Intelligent Cooling</h3>
+                <p style="color:#aaa; margin-top:15px;">Жидкий металл Conductonaut Extreme и 7 тепловых трубок для максимальной производительности.</p>
+            </div>
+            <div class="feature-card scroll-element" style="transition-delay: 0.1s;">
+                <i class="fas fa-desktop feature-icon"></i>
+                <h3 class="rog-font">Nebula Display</h3>
+                <p style="color:#aaa; margin-top:15px;">Частота обновления 240Hz, отклик 3ms и 100% покрытие DCI-P3 для идеальной картинки.</p>
+            </div>
+            <div class="feature-card scroll-element" style="transition-delay: 0.2s;">
+                <i class="fas fa-microchip feature-icon"></i>
+                <h3 class="rog-font">RTX 40 Series</h3>
+                <p style="color:#aaa; margin-top:15px;">Мощь искусственного интеллекта DLSS 3.5 и полная трассировка лучей.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="catalog" id="catalog">
+        <h2 class="section-title rog-font">Серия Strix 2025</h2>
+        
+        <div class="product-grid">
+            
+            <div class="card scroll-element">
+                <div class="card-img"><i class="fas fa-laptop"></i></div>
+                <div class="card-content">
+                    <h3 class="rog-font">ROG Strix SCAR 18</h3>
+                    <div class="specs-table">
+                        <div class="spec-row"><span>CPU</span><strong>i9-14900HX</strong></div>
+                        <div class="spec-row"><span>GPU</span><strong>RTX 4090 16GB</strong></div>
+                        <div class="spec-row"><span>RAM</span><strong>64GB DDR5</strong></div>
+                    </div>
+                    <span class="price-tag">$3,899</span>
+                    <button class="btn-rog btn-primary" onclick="openModal('ROG Strix SCAR 18')">Купить сейчас</button>
+                </div>
+            </div>
+
+            <div class="card scroll-element" style="transition-delay: 0.1s;">
+                <div class="card-img"><i class="fas fa-laptop-code"></i></div>
+                <div class="card-content">
+                    <h3 class="rog-font">ROG Strix G16</h3>
+                    <div class="specs-table">
+                        <div class="spec-row"><span>CPU</span><strong>i7-13650HX</strong></div>
+                        <div class="spec-row"><span>GPU</span><strong>RTX 4060 8GB</strong></div>
+                        <div class="spec-row"><span>RAM</span><strong>16GB DDR5</strong></div>
+                    </div>
+                    <span class="price-tag">$1,799</span>
+                    <button class="btn-rog btn-primary" onclick="openModal('ROG Strix G16')">Купить сейчас</button>
+                </div>
+            </div>
+
+            <div class="card scroll-element" style="transition-delay: 0.2s;">
+                <div class="card-img"><i class="fas fa-vr-cardboard"></i></div>
+                <div class="card-content">
+                    <h3 class="rog-font">ROG Strix G18</h3>
+                    <div class="specs-table">
+                        <div class="spec-row"><span>CPU</span><strong>i9-13980HX</strong></div>
+                        <div class="spec-row"><span>GPU</span><strong>RTX 4070 8GB</strong></div>
+                        <div class="spec-row"><span>RAM</span><strong>32GB DDR5</strong></div>
+                    </div>
+                    <span class="price-tag">$2,499</span>
+                    <button class="btn-rog btn-primary" onclick="openModal('ROG Strix G18')">Купить сейчас</button>
+                </div>
+            </div>
+
+             <div class="card scroll-element" style="transition-delay: 0.3s;">
+                <div class="card-img"><i class="fas fa-gamepad"></i></div>
+                <div class="card-content">
+                    <h3 class="rog-font">ROG Strix Scar 16</h3>
+                    <div class="specs-table">
+                        <div class="spec-row"><span>CPU</span><strong>i9-14900HX</strong></div>
+                        <div class="spec-row"><span>GPU</span><strong>RTX 4080 12GB</strong></div>
+                        <div class="spec-row"><span>RAM</span><strong>32GB DDR5</strong></div>
+                    </div>
+                    <span class="price-tag">$3,299</span>
+                    <button class="btn-rog btn-primary" onclick="openModal('ROG Strix Scar 16')">Купить сейчас</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer id="contacts">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo rog-font" style="margin-bottom:20px;">ROG STRIX</div>
+                <p style="color:#888; font-size:14px; line-height:1.8;">Бренд №1 в мире игровых ноутбуков. Создано для тех, кто осмеливается. Почувствуй мощь киберспорта.</p>
+                <div class="social-icons" style="margin-top:25px;">
+                    <i class="fab fa-instagram"></i>
+                    <i class="fab fa-twitter"></i>
+                    <i class="fab fa-youtube"></i>
+                    <i class="fab fa-discord"></i>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4 class="rog-font">Продукты</h4>
+                <ul>
+                    <li>Ноутбуки</li>
+                    <li>Мониторы</li>
+                    <li>Периферия</li>
+                    <li>Аксессуары</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 class="rog-font">Поддержка</h4>
+                <ul>
+                    <li>Драйверы</li>
+                    <li>Регистрация продукта</li>
+                    <li>Сервисные центры</li>
+                    <li>Связаться с нами</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 class="rog-font">Подписка</h4>
+                <div style="display:flex;">
+                    <input type="email" placeholder="Email" style="padding:15px; background:#1a1a1a; border:1px solid #333; color:white; width:100%;">
+                    <button style="background:var(--rog-red); border:none; color:white; padding:0 20px; cursor:pointer; transition:0.3s;"><i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="orderModal">
+        <div class="modal-window">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h2 class="rog-font" style="color:var(--rog-red); margin-bottom:5px;">Оформление заказа</h2>
+            <p style="color:#aaa; margin-bottom:30px; font-size:14px;">Вы выбрали: <span id="selectedProduct" style="color:white; font-weight:bold; letter-spacing:1px;">Laptop</span></p>
+            
+            <form onsubmit="event.preventDefault(); submitOrder();">
+                <div class="form-group">
+                    <input type="text" class="form-input" placeholder="Ваше Имя" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" class="form-input" placeholder="Номер телефона" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" class="form-input" placeholder="Email">
+                </div>
+                <button type="submit" class="btn-rog btn-primary" style="width:100%; margin-top:15px; height:50px;">Подтвердить заказ</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
