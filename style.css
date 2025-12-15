@@ -34,25 +34,25 @@ body {
     font-family: 'Roboto', sans-serif;
     overflow-x: hidden;
     line-height: 1.6;
-    position: relative; /* Важно для позиционирования */
+    position: relative;
 }
 
-/* --- НОВЫЙ СТИЛЬ ДЛЯ ФОНОВОЙ НАДПИСИ --- */
+/* --- СТИЛЬ ДЛЯ ФОНОВОЙ НАДПИСИ --- */
 .bg-watermark {
-    position: fixed; /* Фиксируем, чтобы она не скроллилась */
+    position: fixed;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%) rotate(-30deg); /* Центрируем и наклоняем */
+    transform: translate(-50%, -50%) rotate(-30deg);
     font-family: 'Rajdhani', sans-serif;
     font-weight: 700;
-    font-size: 25vw; /* Огромный размер относительно ширины экрана */
+    font-size: 25vw;
     line-height: 1;
     white-space: nowrap;
-    color: transparent; /* Сама заливка прозрачная */
-    -webkit-text-stroke: 2px rgba(255, 255, 255, 0.03); /* Только контур, очень прозрачный */
-    z-index: -1; /* Убираем на самый задний план */
-    pointer-events: none; /* Чтобы сквозь неё можно было кликать */
-    user-select: none; /* Чтобы нельзя было выделить */
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(255, 255, 255, 0.03);
+    z-index: -1;
+    pointer-events: none;
+    user-select: none;
 }
 
 a { text-decoration: none; color: inherit; }
@@ -135,13 +135,11 @@ header {
     cursor: pointer;
     position: relative;
     z-index: 1;
-    /* Улучшенная форма clip-path */
     clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
     transition: all 0.3s ease;
     overflow: hidden;
 }
 
-/* Эффект блика на кнопке */
 .btn-rog::after {
     content: '';
     position: absolute;
@@ -165,7 +163,6 @@ header {
 .btn-outline {
     background: rgba(255,255,255,0.03);
     border: 1px solid #444;
-    /* Хак для бордера при clip-path не работает стандартно, используем inset shadow или структуру */
      box-shadow: inset 0 0 0 1px #444; 
 }
 .btn-outline:hover {
@@ -184,12 +181,13 @@ header {
     justify-content: center;
     text-align: center;
     flex-direction: column;
-    margin-top: 0; /* Фикс для fixed header */
+    margin-top: 0;
     padding-top: 80px;
     position: relative;
+    padding-left: 20px;
+    padding-right: 20px;
 }
 
-/* Анимация Глюка для заголовка */
 @keyframes glitch {
     0% { text-shadow: 3px 0 var(--rog-red), -3px 0 var(--rog-cyan); }
     2% { text-shadow: -3px 0 var(--rog-red), 3px 0 var(--rog-cyan); }
@@ -203,7 +201,7 @@ header {
     line-height: 0.9;
     margin-bottom: 25px;
     color: #fff;
-    animation: glitch 4s infinite alternate; /* Применяем анимацию */
+    animation: glitch 4s infinite alternate;
 }
 
 .hero h1 span { 
@@ -264,7 +262,6 @@ header {
     border: 1px solid #333;
     border-left: 4px solid var(--rog-red);
     transition: var(--transition);
-    /* Начальное состояние для скролл-анимации */
     opacity: 0; 
     transform: translateY(50px); 
 }
@@ -305,12 +302,10 @@ header {
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    /* Скролл анимация */
     opacity: 0;
     transform: translateY(50px);
 }
 
-/* Scanline effect on hover */
 .card::before {
     content: '';
     position: absolute;
@@ -394,6 +389,7 @@ header {
     justify-content: center;
     opacity: 0;
     transition: opacity 0.4s;
+    padding: 20px; /* Чтобы на мобилке модалка не прилипала */
 }
 
 .modal-active { display: flex; opacity: 1; }
@@ -403,9 +399,9 @@ header {
     border: 1px solid var(--rog-red);
     box-shadow: 0 0 50px rgba(255, 0, 61, 0.15), inset 0 0 20px rgba(0,0,0,0.8);
     width: 550px;
+    max-width: 100%; /* Чтобы не вылезала на мобилке */
     padding: 50px;
     position: relative;
-    /* Cyberpunk Corners */
     clip-path: polygon(
         30px 0, 100% 0, 100% calc(100% - 30px), 
         calc(100% - 30px) 100%, 0 100%, 0 30px
@@ -492,8 +488,75 @@ footer {
 .social-icons i:nth-child(3):hover { color: #FF0000; }
 .social-icons i:nth-child(4):hover { color: #5865F2; }
 
-/* Класс для JS анимации скролла */
 .reveal {
     opacity: 1 !important;
     transform: translateY(0) !important;
+}
+
+/* --- 9. МОБИЛЬНАЯ АДАПТАЦИЯ (STABILIZATION) --- */
+@media (max-width: 768px) {
+    
+    /* Уменьшаем фон-надпись и поворачиваем вертикальнее */
+    .bg-watermark {
+        font-size: 40vw;
+        transform: translate(-50%, -50%) rotate(-60deg);
+        opacity: 0.5;
+    }
+
+    /* Хедер: прячем меню, уменьшаем паддинги */
+    header {
+        padding: 0 20px;
+    }
+    
+    .logo {
+        font-size: 24px;
+        letter-spacing: 1px;
+    }
+
+    /* Временно скрываем ссылки в меню, чтобы не ломали хедер (можно добавить бургер потом) */
+    .nav-menu {
+        display: none;
+    }
+
+    /* Герой-секция: уменьшаем текст */
+    .hero h1 {
+        font-size: 50px;
+    }
+    
+    .hero p {
+        font-size: 16px;
+        margin-bottom: 30px;
+    }
+    
+    .hero .btn-rog {
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+
+    /* Общие отступы секций */
+    .features, .catalog, footer {
+        padding: 60px 20px;
+    }
+    
+    .section-title {
+        font-size: 32px;
+        margin-bottom: 40px;
+    }
+
+    /* Карточки в одну колонку */
+    .feature-grid, .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Модальное окно на весь экран */
+    .modal-window {
+        padding: 30px;
+        width: 100%;
+        transform: scale(0.9) translateY(0);
+    }
+    
+    .close-modal {
+        top: 15px;
+        right: 15px;
+    }
 }
